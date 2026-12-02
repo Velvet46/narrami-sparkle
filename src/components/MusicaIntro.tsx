@@ -22,8 +22,8 @@ function scrivi(chiave: string, valore: string, store: "local" | "session") {
 
 /**
  * Musica di intro della home.
- * I browser non fanno partire l'audio da soli: parte al primo tocco/clic/tasto sulla pagina,
- * una volta per visita. Il pulsante in basso a sinistra la spegne o la fa ripartire.
+ * Prova a partire subito e va in loop. Se il browser blocca l'audio automatico,
+ * parte al primo tocco/clic/tasto. Il pulsante in basso a sinistra la spegne o la fa ripartire.
  * Se l'utente la spegne, resta spenta anche le volte dopo.
  */
 export function MusicaIntro() {
@@ -35,22 +35,26 @@ export function MusicaIntro() {
     setMontato(true);
     const a = new Audio(FILE);
     a.volume = VOLUME;
-    a.preload = "none";
+    a.preload = "auto";
+    a.loop = true;
     a.onplay = () => setSuona(true);
     a.onpause = () => setSuona(false);
     a.onended = () => setSuona(false);
     audio.current = a;
 
-    if (leggi("musica-orso", "local") === "off" || leggi("musica-orso-sentita", "session") === "1") return () => a.pause();
+    if (leggi("musica-orso", "local") === "off") return () => a.pause();
 
-    const avvia = () => {
-      rimuovi();
-      scrivi("musica-orso-sentita", "1", "session");
-      a.play().catch(() => {});
-    };
+    // prova a partire subito; se il browser lo blocca, parte al primo tocco/clic/tasto
     const eventi = ["pointerdown", "keydown", "touchstart"] as const;
     const rimuovi = () => eventi.forEach((e) => window.removeEventListener(e, avvia));
-    eventi.forEach((e) => window.addEventListener(e, avvia, { once: true, passive: true }));
+    const avvia = () => {
+      rimuovi();
+      if (a.paused) a.play().catch(() => {});
+    };
+    a.play()
+      .then(rimuovi)
+      .catch(() => {});
+    eventi.forEach((e) => window.addEventListener(e, avvia, { passive: true }));
     return () => {
       rimuovi();
       a.pause();
@@ -66,7 +70,6 @@ export function MusicaIntro() {
       scrivi("musica-orso", "off", "local");
     } else {
       scrivi("musica-orso", "on", "local");
-      if (a.ended) a.currentTime = 0;
       a.play().catch(() => {});
     }
   };

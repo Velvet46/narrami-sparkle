@@ -57,22 +57,27 @@ export function OrsoFisso() {
         aria-label="Perché ai genitori piace MilleStorie"
         className="fixed left-[2.5vw] top-1/2 z-30 hidden w-[min(24vw,360px)] -translate-y-1/2 xl:block"
       >
-        <div className={`max-h-[86vh] overflow-hidden rounded-[32px] border border-white/10 bg-notte/60 p-6 shadow-[0_30px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl ${dissolvenza}`}>
-          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-giallo">Per mamma e papà</span>
-          <h2 className="mt-2 font-display text-2xl font-bold leading-tight">Storie che fanno crescere</h2>
-          <ul className="mt-5 space-y-3.5">
-            {PUNTI.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex gap-3">
-                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-celeste/15 text-celeste">
-                  <Icon className="size-[18px]" />
-                </span>
-                <span>
-                  <span className="block text-sm font-bold">{title}</span>
-                  <span className="block text-xs leading-snug text-muted-foreground">{text}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+        <div className={`max-h-[90vh] space-y-2.5 ${dissolvenza}`}>
+          <style>{`@keyframes balla{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-1.5deg) translateY(-3px)}75%{transform:rotate(1.5deg) translateY(-1px)}}`}</style>
+          <div className="px-2 pb-1">
+            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-giallo">Per mamma e papà</span>
+            <h2 className="mt-1 font-display text-2xl font-bold leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">Storie che fanno crescere</h2>
+          </div>
+          {PUNTI.map(({ icon: Icon, title, text }, i) => (
+            <div
+              key={title}
+              className="flex gap-3 rounded-2xl border border-white/10 bg-notte/60 p-3.5 shadow-[0_15px_35px_rgba(0,0,0,0.35)] backdrop-blur-xl transition-colors hover:border-giallo/40 hover:bg-notte/80 hover:[animation:balla_0.7s_ease-in-out_infinite]"
+              style={{ marginLeft: i % 2 ? "14px" : "0" }}
+            >
+              <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-celeste/15 text-celeste">
+                <Icon className="size-[18px]" />
+              </span>
+              <span>
+                <span className="block text-sm font-bold">{title}</span>
+                <span className="block text-xs leading-snug text-muted-foreground">{text}</span>
+              </span>
+            </div>
+          ))}
         </div>
       </aside>
 

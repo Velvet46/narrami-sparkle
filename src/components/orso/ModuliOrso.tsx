@@ -1,4 +1,4 @@
-import { Check, Loader2, MapPin, Phone, Search, Store, Eye } from "lucide-react";
+import { Check, Eye, Heart, Loader2, MapPin, Phone, Search, Store } from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 
 import { NEGOZI } from "@/lib/negozi-orso";
@@ -21,45 +21,72 @@ async function invia(percorso: string, dati: Record<string, unknown>) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Contatore visitatori                                                */
+/* Contatori: visitatori e preordini                                   */
 /* ------------------------------------------------------------------ */
 
+/** Numero fisso aggiunto ai preordini reali (0 = solo quelli veri). */
+const PREORDINI_BASE = 0;
+/** La riga dei preordini compare solo da questo numero in su. */
+const PREORDINI_MINIMO = 20;
+
+const migliaia = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+type Conteggi = { totale: number; preordini: number };
+let richiesta: Promise<Conteggi> | null = null;
+
+/** Una sola chiamata per pagina; la visita si conta una volta per sessione. */
+function leggiConteggi(): Promise<Conteggi> {
+  if (richiesta) return richiesta;
+  let giaContata = false;
+  try {
+    giaContata = sessionStorage.getItem("orso-visita") === "1";
+  } catch {
+    /* niente */
+  }
+  richiesta = fetch(API + "/visite", { method: giaContata ? "GET" : "POST" })
+    .then((r) => r.json())
+    .then((d: Partial<Conteggi>) => {
+      try {
+        sessionStorage.setItem("orso-visita", "1");
+      } catch {
+        /* niente */
+      }
+      return { totale: Number(d.totale) || 0, preordini: Number(d.preordini) || 0 };
+    });
+  return richiesta;
+}
+
 export function ContatoreVisite({ className = "" }: { className?: string }) {
-  const [reali, setReali] = useState(0);
+  const [c, setC] = useState<Conteggi>({ totale: 0, preordini: 0 });
 
   useEffect(() => {
     if (!API) return;
-    let giaContata = false;
-    try {
-      giaContata = sessionStorage.getItem("orso-visita") === "1";
-    } catch {
-      /* niente */
-    }
-    fetch(API + "/visite", { method: giaContata ? "GET" : "POST" })
-      .then((r) => r.json())
-      .then((d: { totale?: number }) => {
-        if (typeof d.totale === "number") setReali(d.totale);
-        try {
-          sessionStorage.setItem("orso-visita", "1");
-        } catch {
-          /* niente */
-        }
-      })
-      .catch(() => {});
+    leggiConteggi().then(setC).catch(() => {});
   }, []);
 
+  const preordini = PREORDINI_BASE + c.preordini;
+
   return (
-    <span className={`inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium backdrop-blur ${className}`}>
-      <span className="relative flex size-2.5">
-        <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-        <span className="relative inline-flex size-2.5 rounded-full bg-emerald-400" />
+    <div className={`flex flex-col items-center gap-2 lg:items-start ${className}`}>
+      <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium backdrop-blur">
+        <span className="relative flex size-2.5">
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+          <span className="relative inline-flex size-2.5 rounded-full bg-emerald-400" />
+        </span>
+        <Eye className="size-4 text-celeste" />
+        <span>
+          <b className="font-display tabular-nums">{migliaia(VISITE_BASE + c.totale)}</b> visitatori hanno conosciuto l'orso Milo
+        </span>
       </span>
-      <Eye className="size-4 text-celeste" />
-      <span>
-        <b className="font-display tabular-nums">{String(VISITE_BASE + reali).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}</b> visitatori hanno
-        conosciuto l'orso
-      </span>
-    </span>
+      {preordini >= PREORDINI_MINIMO && (
+        <span className="inline-flex items-center gap-2 rounded-full border border-giallo/30 bg-giallo/10 px-4 py-2 text-sm font-medium backdrop-blur">
+          <Heart className="size-4 text-giallo" />
+          <span>
+            <b className="font-display tabular-nums">{migliaia(preordini)}</b> persone hanno già preordinato l'orso Milo
+          </span>
+        </span>
+      )}
+    </div>
   );
 }
 

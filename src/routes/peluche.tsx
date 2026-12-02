@@ -282,6 +282,7 @@ function PeluchePage() {
             </div>
             <div className="p-6 md:p-12">
               <ModuloPreordine />
+              <ContatoreVisite className="mt-8 !items-center" />
             </div>
           </div>
         </section>

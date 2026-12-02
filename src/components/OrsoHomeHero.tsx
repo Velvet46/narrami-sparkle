@@ -15,28 +15,23 @@ export function OrsoHomeHero() {
       <div className="pointer-events-none absolute -right-10 -top-10 size-64 rounded-full bg-viola/40 blur-3xl" />
       <div className="pointer-events-none absolute -left-10 bottom-0 size-48 rounded-full bg-celeste/20 blur-3xl" />
 
-      <div className="relative flex items-center gap-2">
-        <div className="min-w-0 flex-1">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-giallo/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-giallo">
-            <Sparkles className="size-3.5" /> Novità
-          </span>
-          <h2 className="mt-3 font-display text-[28px] font-bold leading-[1.05]">
-            L'orso che racconta
-            <br />
-            MilleStorie
-          </h2>
-          <p className="mt-2 text-sm font-medium text-muted-foreground">
-            Un peluche morbido con la voce di MilleStorie dentro. Racconta fiabe, risponde e insegna giocando.
-            Senza schermi.
-          </p>
-          <div className="mt-4 flex items-center gap-3">
-            <span className="inline-flex items-center gap-1 rounded-full bg-giallo px-4 py-2 text-xs font-bold text-primary-foreground transition-transform group-active:scale-95">
-              Scoprilo <ChevronRight className="size-4" />
-            </span>
-          </div>
-        </div>
+      <div className="relative">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-giallo/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-giallo">
+          <Sparkles className="size-3.5" /> Novità
+        </span>
+        <h2 className="mt-3 font-display text-[30px] font-bold leading-[1.05]">
+          L'orso che racconta MilleStorie
+        </h2>
 
-        <OrsoImage piccolo className="-mr-4 w-[44%] max-w-[220px] shrink-0 animate-float transition-transform duration-500 group-hover:rotate-[-4deg] group-hover:scale-105" />
+        <OrsoImage className="mx-auto mt-4 w-[88%] max-w-[380px] animate-float transition-transform duration-500 group-hover:rotate-[-4deg] group-hover:scale-105" />
+
+        <p className="mt-2 text-sm font-medium text-muted-foreground">
+          Milo è un peluche morbido con la voce di MilleStorie dentro. Racconta fiabe, risponde e insegna giocando.
+          Senza schermi.
+        </p>
+        <span className="mt-4 inline-flex items-center gap-1 rounded-full bg-giallo px-5 py-2.5 text-sm font-bold text-primary-foreground transition-transform group-active:scale-95">
+          Scopri Milo <ChevronRight className="size-4" />
+        </span>
       </div>
     </Link>
   );

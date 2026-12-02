@@ -1,7 +1,7 @@
 // Worker Cloudflare dell'orso MilleStorie (database D1, binding "DB").
 //   POST /            -> iscrizione alla lista d'attesa / preordine
 //   POST /rivenditori -> richiesta di negozi e distributori
-//   GET  /visite      -> numero di visite della pagina /peluche
+//   GET  /visite      -> numero di visite e di preordini
 //   POST /visite      -> conta una visita e restituisce il totale
 
 const ORIGINI_AMMESSE = [
@@ -58,7 +58,8 @@ async function visite(request, env, cors) {
         .bind(giorno)
         .run();
     }
-    return json({ ok: true, totale: await totaleVisite(env) }, 200, cors);
+    const pre = await env.DB.prepare("SELECT COUNT(*) AS n FROM lista_attesa_orso").first();
+    return json({ ok: true, totale: await totaleVisite(env), preordini: Number(pre?.n || 0) }, 200, cors);
   } catch (e) {
     console.error("D1 visite error", e);
     return json({ error: "Errore del server" }, 500, cors);
