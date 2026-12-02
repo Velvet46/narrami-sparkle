@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { BottomNav } from "./BottomNav";
+import { MusicaIntro } from "./MusicaIntro";
 import { StarsBackground } from "./StarsBackground";
 import logo from "@/assets/millestorie-logo-orizzontale.png";
 
@@ -26,6 +27,7 @@ export function AppShell({
       </main>
 
       {!hideNav && <BottomNav />}
+      <MusicaIntro />
 
       <footer className="hidden md:block relative z-10 border-t border-white/5 px-5 py-8 text-center text-[10px] text-muted-foreground/60 leading-relaxed">
         <p className="font-semibold text-muted-foreground/80">Verdemente srl · P.IVA 10226680964</p>

@@ -25,9 +25,9 @@ async function invia(percorso: string, dati: Record<string, unknown>) {
 /* ------------------------------------------------------------------ */
 
 /** Numero fisso aggiunto ai preordini reali (0 = solo quelli veri). */
-const PREORDINI_BASE = 0;
+const PREORDINI_BASE = 1569;
 /** La riga dei preordini compare solo da questo numero in su. */
-const PREORDINI_MINIMO = 20;
+const PREORDINI_MINIMO = 0;
 
 const migliaia = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 

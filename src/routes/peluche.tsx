@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { MusicaIntro } from "@/components/MusicaIntro";
 import { StarsBackground } from "@/components/StarsBackground";
 import { OrsoImage } from "@/components/OrsoImage";
 import { ContatoreVisite, ModuloPreordine, ModuloRivenditori, StoreLocator } from "@/components/orso/ModuliOrso";
@@ -121,6 +122,7 @@ function PeluchePage() {
   return (
     <div className="relative min-h-[100dvh] overflow-x-hidden scroll-smooth">
       <StarsBackground />
+      <MusicaIntro />
 
       {/* Barra in alto */}
       <header className="sticky top-0 z-40 border-b border-white/5 bg-notte/70 backdrop-blur-xl">

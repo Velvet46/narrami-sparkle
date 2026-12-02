@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { Brain, EyeOff, Heart, Moon, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { MusicaIntro } from "@/components/MusicaIntro";
 import { OrsoImage } from "@/components/OrsoImage";
 
 /** Dopo quanti secondi senza movimenti l'orso e le info a sinistra si nascondono. */
@@ -50,7 +49,6 @@ export function OrsoFisso() {
 
   return (
     <>
-      <MusicaIntro />
       <style>{`
         @keyframes balla{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-1.5deg) translateY(-3px)}75%{transform:rotate(1.5deg) translateY(-1px)}}
         @keyframes saltella{0%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(0) scale(1.08,.9)}35%{transform:translateY(-22px) scale(.96,1.05)}55%{transform:translateY(0) scale(1.06,.93)}65%{transform:translateY(-6px) scale(1,1)}75%{transform:translateY(0)}}
