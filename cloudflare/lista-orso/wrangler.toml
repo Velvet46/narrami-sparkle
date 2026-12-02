@@ -1,0 +1,8 @@
+name = "millestorie-lista-orso"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "millestorie"
+database_id = "INSERISCI_DATABASE_ID"

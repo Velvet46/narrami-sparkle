@@ -12,6 +12,7 @@ import { currentBand } from "@/lib/time-of-day";
 import { PuppetConnect } from "@/components/PuppetConnect";
 import { isPuppetConnected } from "@/lib/puppet";
 import { DownloadAppBanner } from "@/components/DownloadAppBanner";
+import { OrsoHomeHero } from "@/components/OrsoHomeHero";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -180,6 +181,9 @@ function Home() {
           <Mic className="size-4" /> Crea un account per sbloccare la modalità voce
         </Link>
       )}
+
+      {/* Orso peluche */}
+      <OrsoHomeHero />
 
       {/* Continue listening */}
       {last && (
