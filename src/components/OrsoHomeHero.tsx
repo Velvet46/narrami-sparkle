@@ -30,9 +30,8 @@ export function OrsoHomeHero() {
             Senza schermi.
           </p>
           <div className="mt-4 flex items-center gap-3">
-            <span className="font-display text-2xl font-bold">69 €</span>
             <span className="inline-flex items-center gap-1 rounded-full bg-giallo px-4 py-2 text-xs font-bold text-primary-foreground transition-transform group-active:scale-95">
-              Preordina <ChevronRight className="size-4" />
+              Scoprilo <ChevronRight className="size-4" />
             </span>
           </div>
         </div>
