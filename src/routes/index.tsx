@@ -13,6 +13,7 @@ import { PuppetConnect } from "@/components/PuppetConnect";
 import { isPuppetConnected } from "@/lib/puppet";
 import { DownloadAppBanner } from "@/components/DownloadAppBanner";
 import { OrsoHomeHero } from "@/components/OrsoHomeHero";
+import { OrsoFisso } from "@/components/OrsoFisso";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -250,6 +251,7 @@ function Home() {
       <section className="mt-10">
         <DownloadAppBanner />
       </section>
+      <OrsoFisso />
     </AppShell>
   );
 }
