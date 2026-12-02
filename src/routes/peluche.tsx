@@ -1,16 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
+  BatteryCharging,
   BookOpen,
   Bluetooth,
   Check,
   EyeOff,
   GraduationCap,
   Heart,
+  Languages,
   Loader2,
   MessageCircle,
   Moon,
+  Ruler,
   ShieldCheck,
+  Smile,
   Sparkles,
   Store,
   Wand2,
@@ -61,11 +65,14 @@ const COME_FUNZIONA = [
 
 const FUNZIONI = [
   { icon: EyeOff, text: "Senza schermo: solo voce e coccole" },
-  { icon: Bluetooth, text: "Si collega all'app MilleStorie via Bluetooth" },
+  { icon: Languages, text: "Parla oltre 60 lingue: perfetto anche per imparare l'inglese" },
+  { icon: Smile, text: "Riconosce le emozioni e risponde con dolcezza" },
+  { icon: Bluetooth, text: "Si collega all'app MilleStorie" },
   { icon: Wand2, text: "Storie personalizzate con il nome del bambino" },
-  { icon: Sparkles, text: "Modalità Pupazzo: storie a catena a schermo spento" },
+  { icon: BatteryCharging, text: "Batteria 1000 mAh, da 3 a 5 ore di gioco, si ricarica con USB" },
+  { icon: Ruler, text: "Alto 30 cm, pesa 870 g: giusto da abbracciare" },
   { icon: ShieldCheck, text: "Certificato per l'uso da parte dei bambini" },
-  { icon: Heart, text: "Morbido, con la sua scatola regalo" },
+  { icon: Heart, text: "Morbidissimo, nella sua scatola regalo con finestra" },
 ];
 
 const ETA = ["0-2 anni", "3-5 anni", "6-8 anni", "9+ anni"];
@@ -106,6 +113,23 @@ function PeluchePage() {
             Preordina ora
           </a>
         </div>
+      </section>
+
+      {/* Foto con bambina */}
+      <section className="relative mt-14">
+        <div className="overflow-hidden rounded-[36px] border border-white/10 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)]">
+          <img
+            src="/orso-bimba.webp"
+            alt="Una bambina abbraccia l'orso MilleStorie"
+            width={1200}
+            height={1200}
+            loading="lazy"
+            className="aspect-[4/5] w-full object-cover object-[50%_35%]"
+          />
+        </div>
+        <p className="mt-3 px-1 text-center font-display text-lg font-semibold">
+          Il primo amico che racconta storie <span className="text-giallo">senza schermi</span>.
+        </p>
       </section>
 
       {/* Cosa fa */}
@@ -153,6 +177,23 @@ function PeluchePage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* Scatola regalo */}
+      <section className="relative mt-12">
+        <div className="pointer-events-none absolute left-1/2 top-1/3 size-72 -translate-x-1/2 rounded-full bg-giallo/20 blur-3xl" />
+        <h2 className="relative px-1 font-display text-lg font-bold">Pronto da regalare</h2>
+        <p className="relative mt-1 px-1 text-sm text-muted-foreground">
+          Arriva nella sua scatola con la finestra aperta: l'orso si vede e si tocca già in negozio.
+        </p>
+        <img
+          src="/scatola-orso.webp"
+          alt="La scatola regalo dell'orso MilleStorie con la finestra aperta"
+          width={900}
+          height={1132}
+          loading="lazy"
+          className="relative mx-auto mt-4 w-[86%] max-w-[360px]"
+        />
       </section>
 
       {/* Dove si compra */}
