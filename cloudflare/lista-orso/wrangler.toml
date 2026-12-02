@@ -4,5 +4,5 @@ compatibility_date = "2025-11-01"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "millestorie"
-database_id = "INSERISCI_DATABASE_ID"
+database_name = "millestorie-lista-orso"
+database_id = "955c29bb-3ee2-4168-b569-2687871d2ab2"
