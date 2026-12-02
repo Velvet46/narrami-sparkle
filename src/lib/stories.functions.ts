@@ -97,7 +97,7 @@ const STORY_COLUMNS =
 
 export const generateStory = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => DraftSchema.parse(input))
+  .validator((input: unknown) => DraftSchema.parse(input))
   .handler(async ({ data, context }) => {
     const key = process.env.GROQ_API_KEY;
     if (!key) throw new Error("AI non configurata.");
@@ -165,7 +165,7 @@ export const listStories = createServerFn({ method: "GET" })
 
 export const saveStoryPermanently = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
+  .validator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase
       .from("stories")
@@ -177,7 +177,7 @@ export const saveStoryPermanently = createServerFn({ method: "POST" })
 
 export const toggleStoryFavorite = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => z.object({ id: z.string().uuid(), favorite: z.boolean() }).parse(input))
+  .validator((input: unknown) => z.object({ id: z.string().uuid(), favorite: z.boolean() }).parse(input))
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase
       .from("stories")
@@ -189,7 +189,7 @@ export const toggleStoryFavorite = createServerFn({ method: "POST" })
 
 export const deleteStory = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
+  .validator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase.from("stories").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
@@ -216,7 +216,7 @@ export const listPresetStories = createServerFn({ method: "GET" })
 
 export const getStory = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
+  .validator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
   .handler(async ({ data, context }) => {
     const { data: row, error } = await context.supabase
       .from("stories")

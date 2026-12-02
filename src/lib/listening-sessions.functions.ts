@@ -10,7 +10,7 @@ const StartSessionSchema = z.object({
 
 export const startListeningSession = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => StartSessionSchema.parse(input))
+  .validator((input: unknown) => StartSessionSchema.parse(input))
   .handler(async ({ data, context }) => {
     const { data: row, error } = await context.supabase
       .from("listening_sessions")
@@ -33,7 +33,7 @@ const EndSessionSchema = z.object({
 
 export const endListeningSession = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => EndSessionSchema.parse(input))
+  .validator((input: unknown) => EndSessionSchema.parse(input))
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase
       .from("listening_sessions")

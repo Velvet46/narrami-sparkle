@@ -50,7 +50,7 @@ export const listChildren = createServerFn({ method: "GET" })
 
 export const createChild = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => CreateSchema.parse(input))
+  .validator((input: unknown) => CreateSchema.parse(input))
   .handler(async ({ data, context }) => {
     const { data: row, error } = await context.supabase
       .from("child_profiles")
@@ -63,7 +63,7 @@ export const createChild = createServerFn({ method: "POST" })
 
 export const deleteChild = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
+  .validator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase.from("child_profiles").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
@@ -77,7 +77,7 @@ const UpdateCharSchema = z.object({
 
 export const updateChildCharacter = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => UpdateCharSchema.parse(input))
+  .validator((input: unknown) => UpdateCharSchema.parse(input))
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase
       .from("child_profiles")
@@ -95,7 +95,7 @@ const UpdatePrefsSchema = z.object({
 
 export const updateChildPrefs = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => UpdatePrefsSchema.parse(input))
+  .validator((input: unknown) => UpdatePrefsSchema.parse(input))
   .handler(async ({ data, context }) => {
     const { id, ...patch } = data;
     if (Object.keys(patch).length === 0) return { ok: true };

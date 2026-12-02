@@ -61,7 +61,7 @@ const UpsertSchema = z.object({
 
 export const upsertCharacter = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data) => UpsertSchema.parse(data))
+  .validator((data) => UpsertSchema.parse(data))
   .handler(async ({ data, context }) => {
     const payload = {
       slug: data.slug,
@@ -87,7 +87,7 @@ export const upsertCharacter = createServerFn({ method: "POST" })
 
 export const deleteCharacter = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data) => z.object({ dbId: z.string().uuid() }).parse(data))
+  .validator((data) => z.object({ dbId: z.string().uuid() }).parse(data))
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase.from("characters").delete().eq("id", data.dbId);
     if (error) throw error;

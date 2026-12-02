@@ -46,7 +46,7 @@ const ListFilterSchema = z.object({
 
 export const listStoriesAdmin = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => ListFilterSchema.parse(input ?? {}))
+  .validator((input: unknown) => ListFilterSchema.parse(input ?? {}))
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
 
@@ -73,7 +73,7 @@ export const listStoriesAdmin = createServerFn({ method: "GET" })
 // ---------------------------------------------------------------------------
 export const setStorySuspended = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
+  .validator((input: unknown) =>
     z.object({ id: z.string().uuid(), suspended: z.boolean() }).parse(input)
   )
   .handler(async ({ data, context }) => {
@@ -91,7 +91,7 @@ export const setStorySuspended = createServerFn({ method: "POST" })
 // ---------------------------------------------------------------------------
 export const scheduleStoryVisibility = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
+  .validator((input: unknown) =>
     z
       .object({
         id: z.string().uuid(),
@@ -128,7 +128,7 @@ export const listHolidayStoriesAdmin = createServerFn({ method: "GET" })
 
 export const setStoryHoliday = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
+  .validator((input: unknown) =>
     z.object({ id: z.string().uuid(), holidayTag: z.string().min(1).max(40) }).parse(input)
   )
   .handler(async ({ data, context }) => {
@@ -164,7 +164,7 @@ export const listPendingReview = createServerFn({ method: "GET" })
 
 export const approveStory = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
+  .validator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     const { error } = await context.supabase
@@ -177,7 +177,7 @@ export const approveStory = createServerFn({ method: "POST" })
 
 export const rejectStory = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
+  .validator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     const { error } = await context.supabase
@@ -320,7 +320,7 @@ async function generateExtraDurations(
 
 export const searchAndProposeClassicStory = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => SearchInputSchema.parse(input ?? {}))
+  .validator((input: unknown) => SearchInputSchema.parse(input ?? {}))
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
 
@@ -436,7 +436,7 @@ async function fetchPageAsSeed(url: string): Promise<TavilyResult> {
 
 export const importClassicStoryFromUrl = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => ImportFromUrlSchema.parse(input ?? {}))
+  .validator((input: unknown) => ImportFromUrlSchema.parse(input ?? {}))
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
 
@@ -521,7 +521,7 @@ export const importClassicStoryFromUrl = createServerFn({ method: "POST" })
 // ---------------------------------------------------------------------------
 export const updateStoryAge = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
+  .validator((input: unknown) =>
     z.object({ id: z.string().uuid(), age: z.enum(["3-5", "6-8", "9-12"]) }).parse(input)
   )
   .handler(async ({ data, context }) => {
@@ -551,7 +551,7 @@ export const listStorySources = createServerFn({ method: "GET" })
 
 export const addStorySource = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
+  .validator((input: unknown) =>
     z.object({ url: z.string().url(), label: z.string().max(80).optional() }).parse(input)
   )
   .handler(async ({ data, context }) => {
@@ -565,7 +565,7 @@ export const addStorySource = createServerFn({ method: "POST" })
 
 export const removeStorySource = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
+  .validator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     const { error } = await context.supabase.from("story_sources").delete().eq("id", data.id);
@@ -575,7 +575,7 @@ export const removeStorySource = createServerFn({ method: "POST" })
 
 export const toggleStorySource = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
+  .validator((input: unknown) =>
     z.object({ id: z.string().uuid(), active: z.boolean() }).parse(input)
   )
   .handler(async ({ data, context }) => {
