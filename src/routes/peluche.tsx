@@ -75,6 +75,22 @@ const FUNZIONI = [
   { icon: Heart, text: "Morbidissimo, nella sua scatola regalo con finestra" },
 ];
 
+const SCHEDA_TECNICA: [string, string][] = [
+  ["Modello", "XDT-iris"],
+  ["Dimensioni", "30 x 14 cm"],
+  ["Peso", "870 g"],
+  ["Materiale", "Peluche in poliestere morbido"],
+  ["Batteria", "1000 mAh ricaricabile"],
+  ["Autonomia", "3-5 ore di racconti"],
+  ["Ricarica", "Cavo USB"],
+  ["Connessione", "Bluetooth, con l'app MilleStorie"],
+  ["Lingue", "Oltre 60"],
+  ["Schermo", "Nessuno: solo voce"],
+  ["Età consigliata", "Dai 3 anni"],
+  ["Certificazioni", "CE"],
+  ["Confezione", "Scatola regalo con finestra"],
+];
+
 const ETA = ["0-2 anni", "3-5 anni", "6-8 anni", "9+ anni"];
 
 /* ------------------------------------------------------------------ */
@@ -208,6 +224,19 @@ function PeluchePage() {
             Nel frattempo puoi preordinarlo qui: ti scriviamo appena è pronto, senza pagare nulla adesso.
           </p>
         </div>
+      </section>
+
+      {/* Scheda tecnica */}
+      <section className="mt-12">
+        <h2 className="px-1 font-display text-lg font-bold">Scheda tecnica</h2>
+        <dl className="glass-strong mt-3 divide-y divide-white/5 overflow-hidden rounded-3xl">
+          {SCHEDA_TECNICA.map(([nome, valore]) => (
+            <div key={nome} className="flex items-baseline justify-between gap-4 px-4 py-3">
+              <dt className="text-sm text-muted-foreground">{nome}</dt>
+              <dd className="text-right text-sm font-semibold">{valore}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <ListaAttesaForm />
