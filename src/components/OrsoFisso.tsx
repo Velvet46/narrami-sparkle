@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Brain, EyeOff, Heart, Moon, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { MusicaIntro } from "@/components/MusicaIntro";
 import { OrsoImage } from "@/components/OrsoImage";
 
 /** Dopo quanti secondi senza movimenti l'orso e le info a sinistra si nascondono. */
@@ -49,6 +50,8 @@ export function OrsoFisso() {
 
   return (
     <>
+      <MusicaIntro />
+
       {/* Sinistra: qualità del servizio (solo schermi larghi) */}
       <aside
         aria-label="Perché ai genitori piace MilleStorie"
