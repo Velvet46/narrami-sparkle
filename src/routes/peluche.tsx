@@ -50,11 +50,11 @@ export const Route = createFileRoute("/peluche")({
 const PREZZO = "69 €";
 
 const MENU = [
-  ["Cosa fa", "#cosa-fa"],
+  ["Il prodotto", "#cosa-fa"],
   ["Come funziona", "#come-funziona"],
   ["Scheda tecnica", "#scheda-tecnica"],
+  ["Prevendita", "#prevendita"],
   ["Negozi", "#negozi"],
-  ["Rivenditori", "#rivenditori"],
 ] as const;
 
 const COSA_FA = [
@@ -135,8 +135,8 @@ function PeluchePage() {
               </a>
             ))}
           </nav>
-          <a href="#preordina" className="rounded-full bg-giallo px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-[0_0_25px_var(--glow)] transition-transform hover:scale-105">
-            Preordina
+          <a href="#prevendita" className="rounded-full bg-giallo px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-[0_0_25px_var(--glow)] transition-transform hover:scale-105">
+            Prevendita
           </a>
         </div>
       </header>
@@ -149,7 +149,7 @@ function PeluchePage() {
 
           <div className="relative order-2 text-center lg:order-1 lg:text-left">
             <span className="inline-flex items-center gap-2 rounded-full bg-giallo/15 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-giallo">
-              <Sparkles className="size-4" /> Novità · Preordine aperto
+              <Sparkles className="size-4" /> Novità · Prevendita aperta
             </span>
             <h1 className="mt-5 text-balance font-display text-5xl font-bold leading-[1.02] md:text-6xl xl:text-7xl">
               L'orso che racconta <span className="bg-[image:var(--gradient-sun)] bg-clip-text text-transparent">MilleStorie</span>
@@ -159,8 +159,8 @@ function PeluchePage() {
               imparare giocando. Tutto senza schermi.
             </p>
             <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
-              <a href="#preordina" className="inline-flex items-center gap-2 rounded-full bg-giallo px-8 py-4 font-display text-lg font-bold text-primary-foreground shadow-[0_0_40px_var(--glow)] transition-transform hover:scale-105">
-                Preordina ora <ChevronRight className="size-5" />
+              <a href="#prevendita" className="inline-flex items-center gap-2 rounded-full bg-giallo px-8 py-4 font-display text-lg font-bold text-primary-foreground shadow-[0_0_40px_var(--glow)] transition-transform hover:scale-105">
+                Prenota in prevendita <ChevronRight className="size-5" />
               </a>
               <div className="text-center sm:text-left">
                 <span className="block font-display text-3xl font-bold">{PREZZO}</span>
@@ -171,7 +171,7 @@ function PeluchePage() {
           </div>
 
           <div className="relative order-1 lg:order-2">
-            <OrsoImage className="relative mx-auto w-[80%] max-w-[560px] animate-float" />
+            <OrsoImage priorita className="relative mx-auto w-[80%] max-w-[560px] animate-float" />
           </div>
         </section>
 
@@ -191,6 +191,13 @@ function PeluchePage() {
               </div>
             ))}
           </div>
+          <ul className="mx-auto mt-10 flex max-w-5xl flex-wrap justify-center gap-3">
+            {FUNZIONI.map(({ icon: Icon, title }) => (
+              <li key={title} className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold">
+                <Icon className="size-4 text-celeste" /> {title}
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Foto + come funziona */}
@@ -227,24 +234,6 @@ function PeluchePage() {
           </div>
         </section>
 
-        {/* Funzioni */}
-        <section className="px-5 py-20 md:px-8">
-          <Titolo kicker="Funzioni">Tutto quello che sa fare</Titolo>
-          <div className="mx-auto mt-12 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {FUNZIONI.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="flex items-center gap-4 rounded-3xl border border-white/10 bg-white/[0.04] p-5">
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-celeste/15 text-celeste">
-                  <Icon className="size-6" />
-                </span>
-                <div>
-                  <p className="font-display font-bold">{title}</p>
-                  <p className="text-sm text-muted-foreground">{text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* Scatola + scheda tecnica */}
         <section id="scheda-tecnica" className="scroll-mt-24 px-5 py-20 md:px-8">
           <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
@@ -277,33 +266,33 @@ function PeluchePage() {
           </div>
         </section>
 
-        {/* Store locator */}
-        <section id="negozi" className="scroll-mt-24 px-5 py-20 md:px-8">
-          <Titolo kicker="Dove si compra" sotto="Presto nei negozi di giocattoli e di puericultura. Nel frattempo puoi prenotarlo qui, senza pagare nulla adesso.">
-            Trova il negozio più vicino
-          </Titolo>
-          <div className="mx-auto mt-12 max-w-6xl">
-            <StoreLocator />
-          </div>
-        </section>
-
-        {/* Preordine */}
-        <section id="preordina" className="scroll-mt-24 px-5 py-20 md:px-8">
+        {/* Prevendita */}
+        <section id="prevendita" className="scroll-mt-24 px-5 py-20 md:px-8">
           <div className="relative mx-auto grid max-w-6xl overflow-hidden rounded-[40px] border border-white/10 bg-white/[0.04] lg:grid-cols-[1fr_1.2fr]">
             <div className="relative flex flex-col justify-center overflow-hidden p-8 md:p-12">
               <div className="absolute inset-0 bg-[image:var(--gradient-sun)] opacity-95" />
               <div className="relative text-primary-foreground">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] opacity-70">Preordine</span>
-                <h2 className="mt-3 font-display text-4xl font-bold leading-tight md:text-5xl">Prenota il tuo orso</h2>
+                <span id="preordina" className="text-xs font-bold uppercase tracking-[0.2em] opacity-70">Prevendita</span>
+                <h2 className="mt-3 font-display text-4xl font-bold leading-tight md:text-5xl">Prenota il tuo orso in prevendita</h2>
                 <p className="mt-4 text-lg font-medium opacity-80">
                   {PREZZO} con la scatola regalo. Nessun pagamento adesso: ti avvisiamo appena è disponibile.
                 </p>
               </div>
-              <OrsoImage className="relative mx-auto mt-6 w-[70%] max-w-[300px]" />
+              <OrsoImage piccolo className="relative mx-auto mt-6 w-[70%] max-w-[300px]" />
             </div>
             <div className="p-6 md:p-12">
               <ModuloPreordine />
             </div>
+          </div>
+        </section>
+
+        {/* Store locator */}
+        <section id="negozi" className="scroll-mt-24 px-5 py-20 md:px-8">
+          <Titolo kicker="Dove si compra" sotto="Presto nei negozi di giocattoli e di puericultura di tutta Italia. Cerca la tua città.">
+            Trova il negozio più vicino
+          </Titolo>
+          <div className="mx-auto mt-12 max-w-6xl">
+            <StoreLocator />
           </div>
         </section>
 
@@ -312,7 +301,7 @@ function PeluchePage() {
           <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2">
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-celeste">Negozi e distributori</span>
-              <h2 className="mt-3 font-display text-3xl font-bold leading-tight md:text-5xl">Porta l'orso nel tuo negozio</h2>
+              <h2 className="mt-3 font-display text-3xl font-bold leading-tight md:text-4xl">Porta l'orso nel tuo negozio</h2>
               <p className="mt-4 text-lg text-muted-foreground">
                 Cerchiamo negozi di giocattoli, di puericultura e distributori in tutta Italia. Compila il modulo: ti mandiamo
                 listino e condizioni.

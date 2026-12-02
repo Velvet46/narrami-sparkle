@@ -20,7 +20,7 @@ export function OrsoFisso() {
           Ciao! Ti racconto una storia?
           <span className="block text-xs font-semibold opacity-80">Scoprimi →</span>
         </span>
-        <OrsoImage className="w-full animate-float transition-transform duration-500 group-hover:rotate-[-3deg] group-hover:scale-105" />
+        <OrsoImage piccolo className="w-full animate-float transition-transform duration-500 group-hover:rotate-[-3deg] group-hover:scale-105" />
       </Link>
 
       {/* Telefono e tablet */}
@@ -29,7 +29,7 @@ export function OrsoFisso() {
         aria-label="Scopri l'orso MilleStorie"
         className="fixed bottom-24 right-3 z-30 block w-24 xl:hidden"
       >
-        <OrsoImage className="w-full animate-float" />
+        <OrsoImage piccolo className="w-full animate-float" />
       </Link>
     </>
   );

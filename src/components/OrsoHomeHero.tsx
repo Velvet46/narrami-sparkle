@@ -36,7 +36,7 @@ export function OrsoHomeHero() {
           </div>
         </div>
 
-        <OrsoImage className="-mr-4 w-[44%] max-w-[220px] shrink-0 animate-float transition-transform duration-500 group-hover:rotate-[-4deg] group-hover:scale-105" />
+        <OrsoImage piccolo className="-mr-4 w-[44%] max-w-[220px] shrink-0 animate-float transition-transform duration-500 group-hover:rotate-[-4deg] group-hover:scale-105" />
       </div>
     </Link>
   );

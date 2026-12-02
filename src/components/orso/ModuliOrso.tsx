@@ -316,9 +316,9 @@ export function StoreLocator() {
               <Store className="size-7" />
             </span>
             <p className="font-display text-lg font-bold">{NEGOZI.length ? "Nessun negozio in questa zona, per ora" : "I primi negozi arrivano presto"}</p>
-            <p className="max-w-sm text-sm text-muted-foreground">Prenota l'orso e lasciaci la tua città: ti avvisiamo quando arriva vicino a te.</p>
+            <p className="max-w-sm text-sm text-muted-foreground">Intanto prenotalo in prevendita e lasciaci la tua città: ti avvisiamo quando arriva vicino a te.</p>
             <div className="mt-2 flex flex-wrap justify-center gap-2">
-              <a href="#preordina" className="rounded-full bg-giallo px-5 py-2.5 text-sm font-bold text-primary-foreground">Avvisami</a>
+              <a href="#prevendita" className="rounded-full bg-giallo px-5 py-2.5 text-sm font-bold text-primary-foreground">Prenota in prevendita</a>
               <a href="#rivenditori" className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-bold">Sei un negozio?</a>
             </div>
           </div>
