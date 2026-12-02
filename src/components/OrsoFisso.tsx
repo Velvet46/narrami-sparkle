@@ -51,6 +51,10 @@ export function OrsoFisso() {
   return (
     <>
       <MusicaIntro />
+      <style>{`
+        @keyframes balla{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-1.5deg) translateY(-3px)}75%{transform:rotate(1.5deg) translateY(-1px)}}
+        @keyframes saltella{0%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(0) scale(1.08,.9)}35%{transform:translateY(-22px) scale(.96,1.05)}55%{transform:translateY(0) scale(1.06,.93)}65%{transform:translateY(-6px) scale(1,1)}75%{transform:translateY(0)}}
+      `}</style>
 
       {/* Sinistra: qualità del servizio (solo schermi larghi) */}
       <aside
@@ -58,7 +62,6 @@ export function OrsoFisso() {
         className="fixed left-[2.5vw] top-1/2 z-30 hidden w-[min(24vw,360px)] -translate-y-1/2 xl:block"
       >
         <div className={`max-h-[90vh] space-y-2.5 ${dissolvenza}`}>
-          <style>{`@keyframes balla{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-1.5deg) translateY(-3px)}75%{transform:rotate(1.5deg) translateY(-1px)}}`}</style>
           <div className="px-2 pb-1">
             <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-giallo">Per mamma e papà</span>
             <h2 className="mt-1 font-display text-2xl font-bold leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">Storie che fanno crescere</h2>
@@ -95,13 +98,19 @@ export function OrsoFisso() {
         <OrsoImage piccolo className="w-full animate-float transition-transform duration-500 group-hover:rotate-[-3deg] group-hover:scale-105" />
       </Link>
 
-      {/* Telefono e tablet */}
+      {/* Telefono e tablet: orsetto che saltella con "CLICCA QUI" */}
       <Link
         to="/peluche"
-        aria-label="Scopri l'orso MilleStorie"
-        className={`fixed bottom-24 right-3 z-30 block w-24 xl:hidden ${dissolvenza}`}
+        aria-label="Scopri l'orso Milo"
+        className={`fixed bottom-24 right-3 z-30 flex w-24 flex-col items-center xl:hidden ${dissolvenza}`}
       >
-        <OrsoImage piccolo className="w-full animate-float" />
+        <span className="relative mb-1 whitespace-nowrap rounded-full bg-giallo px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-primary-foreground shadow-[0_6px_16px_rgba(0,0,0,0.45)]">
+          Clicca qui
+          <span className="absolute left-1/2 top-full size-2 -translate-x-1/2 -translate-y-1 rotate-45 bg-giallo" />
+        </span>
+        <span className="block w-full origin-bottom [animation:saltella_1.6s_ease-in-out_infinite]">
+          <OrsoImage piccolo className="w-full" />
+        </span>
       </Link>
     </>
   );
