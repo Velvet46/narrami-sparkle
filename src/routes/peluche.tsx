@@ -338,9 +338,9 @@ function PeluchePage() {
             Collegalo dall'app MilleStorie
           </Link>
         </p>
-        <p className="mt-4 font-semibold text-muted-foreground/80">Integra srl · P.IVA 12495920964</p>
+        <p className="mt-4 font-semibold text-muted-foreground/80">Verdemente srl · P.IVA 10226680964</p>
         <p className="mt-1">
-          Ripa di Porta Ticinese 39 · Milano 20143 ·{" "}
+          Via Argelati 10 · 20143 Milano ·{" "}
           <a href="mailto:info@millestorie.me" className="hover:text-white/70">
             info@millestorie.me
           </a>

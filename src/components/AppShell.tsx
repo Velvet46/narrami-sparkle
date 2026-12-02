@@ -28,9 +28,9 @@ export function AppShell({
       {!hideNav && <BottomNav />}
 
       <footer className="hidden md:block relative z-10 border-t border-white/5 px-5 py-8 text-center text-[10px] text-muted-foreground/60 leading-relaxed">
-        <p className="font-semibold text-muted-foreground/80">Integra srl · P.IVA 12495920964</p>
-        <p className="mt-1">Ripa di Porta Ticinese 39 · Milano 20143 · <a href="mailto:info@millestorie.me" className="hover:text-white/60 transition-colors">info@millestorie.me</a></p>
-        <p className="mt-1">Integra srl – Tutti i diritti sono riservati 2026 · <a href="https://www.iubenda.com/privacy-policy/47149969" target="_blank" rel="noopener noreferrer" className="underline hover:text-white/60 transition-colors">Privacy Policy</a> · <a href="https://www.iubenda.com/privacy-policy/47149969/cookie-policy" target="_blank" rel="noopener noreferrer" className="underline hover:text-white/60 transition-colors">Cookie Policy</a></p>
+        <p className="font-semibold text-muted-foreground/80">Verdemente srl · P.IVA 10226680964</p>
+        <p className="mt-1">Via Argelati 10 · 20143 Milano · <a href="mailto:info@millestorie.me" className="hover:text-white/60 transition-colors">info@millestorie.me</a></p>
+        <p className="mt-1">Verdemente srl – Tutti i diritti sono riservati 2026 · <a href="https://www.iubenda.com/privacy-policy/47149969" target="_blank" rel="noopener noreferrer" className="underline hover:text-white/60 transition-colors">Privacy Policy</a> · <a href="https://www.iubenda.com/privacy-policy/47149969/cookie-policy" target="_blank" rel="noopener noreferrer" className="underline hover:text-white/60 transition-colors">Cookie Policy</a></p>
       </footer>
 
       <Link to="/walt" className="fixed bottom-2 right-2 z-50 size-5 rounded-full opacity-10 hover:opacity-30 transition-opacity" aria-label="Walt">
