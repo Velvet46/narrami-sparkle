@@ -245,7 +245,7 @@ function PeluchePage() {
                 src="/scatola-orso.webp"
                 alt="La scatola regalo dell'orso Milo con la finestra aperta"
                 width={900}
-                height={1155}
+                height={1160}
                 loading="lazy"
                 className="relative mx-auto w-[80%] max-w-[440px] drop-shadow-[0_40px_60px_rgba(0,0,0,0.5)]"
               />
