@@ -243,9 +243,9 @@ function PeluchePage() {
               <div className="pointer-events-none absolute left-1/2 top-1/3 size-80 -translate-x-1/2 rounded-full bg-giallo/20 blur-3xl" />
               <img
                 src="/scatola-orso.webp"
-                alt="La scatola regalo dell'orso MilleStorie con la finestra aperta"
+                alt="La scatola regalo dell'orso Milo con la finestra aperta"
                 width={900}
-                height={1132}
+                height={1155}
                 loading="lazy"
                 className="relative mx-auto w-[80%] max-w-[440px] drop-shadow-[0_40px_60px_rgba(0,0,0,0.5)]"
               />
@@ -266,6 +266,19 @@ function PeluchePage() {
               </dl>
             </div>
           </div>
+        </section>
+
+        {/* La scatola lato per lato */}
+        <section className="px-5 py-12 md:px-8">
+          <Titolo kicker="La confezione">La scatola, lato per lato</Titolo>
+          <img
+            src="/scatola-orso-v7.webp"
+            alt="La scatola di Milo: fronte con la finestra, specifiche tecniche, app MilleStorie e informazioni importanti"
+            width={1798}
+            height={875}
+            loading="lazy"
+            className="mx-auto mt-10 w-full max-w-6xl rounded-[32px] shadow-[0_40px_80px_rgba(0,0,0,0.5)]"
+          />
         </section>
 
         {/* Prevendita */}
