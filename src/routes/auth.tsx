@@ -4,6 +4,7 @@ import logo from "@/assets/millestorie-logo-orizzontale.png";
 import { AppShell } from "@/components/AppShell";
 import { supabase } from "@/integrations/supabase/client";
 import { Eye, EyeOff } from "lucide-react";
+import { PrenotaOrsoPopup, type DatiPrenotazione } from "@/components/orso/PrenotaOrsoPopup";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -29,6 +30,7 @@ function AuthPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const [prenota, setPrenota] = useState<(DatiPrenotazione & { poi?: string }) | null>(null);
 
   // FIX: prevenire doppio submit su mobile (touch + click)
   const submittingRef = useRef(false);
@@ -108,13 +110,15 @@ function AuthPage() {
 
         // FIX: su Supabase con email confirmation attiva,
         // dopo signUp NON c'è ancora sessione — mostra messaggio
+        const datiPrenota = { nome: fullName.trim(), email: email.trim().toLowerCase(), citta: city.trim() };
         if (data.session) {
-          // Email confirmation disattivata → sessione immediata
-          nav({ to: "/famiglia" });
+          // sessione immediata: prima il popup, poi /famiglia
+          setPrenota({ ...datiPrenota, poi: "famiglia" });
         } else {
           // Email confirmation attiva → avvisa l'utente
           setSuccessMsg("Account creato! Controlla la tua email e clicca sul link per confermare, poi torna qui ad accedere.");
           setMode("signin");
+          setPrenota(datiPrenota);
         }
         return;
       }
@@ -158,6 +162,17 @@ function AuthPage() {
         <div className="mb-8 text-center">
           <img src={logo} alt="MilleStorie" className="mx-auto h-[88px] w-auto" />
         </div>
+
+        {prenota && (
+          <PrenotaOrsoPopup
+            dati={prenota}
+            onClose={() => {
+              const vai = prenota.poi === "famiglia";
+              setPrenota(null);
+              if (vai) nav({ to: "/famiglia" });
+            }}
+          />
+        )}
 
         {/* Messaggio successo */}
         {successMsg && (
