@@ -79,7 +79,8 @@ export function ContatoreVisite({ className = "" }: { className?: string }) {
         </span>
       </span>
       {preordini >= PREORDINI_MINIMO && (
-        <span className="inline-flex items-center gap-2 rounded-full border border-giallo/30 bg-giallo/10 px-4 py-2 text-sm font-medium backdrop-blur">
+        <span className="inline-flex items-center gap-2 rounded-full border border-giallo/30 bg-giallo/10 px-4 py-2 text-sm font-medium backdrop-blur [animation:pulsa_1.6s_ease-in-out_infinite]">
+          <style>{`@keyframes pulsa{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,214,0,0)}50%{transform:scale(1.08);box-shadow:0 0 28px 2px rgba(255,214,0,.35)}}`}</style>
           <Heart className="size-4 text-giallo" />
           <span>
             <b className="font-display tabular-nums">{migliaia(preordini)}</b> persone hanno già preordinato l'orso Milo
