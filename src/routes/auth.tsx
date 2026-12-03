@@ -24,6 +24,7 @@ function AuthPage() {
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
   const [city, setCity] = useState("");
+  const [phone, setPhone] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -89,7 +90,7 @@ function AuthPage() {
           password,
           options: {
             emailRedirectTo: window.location.origin + "/famiglia",
-            data: { full_name: fullName, city },
+            data: { full_name: fullName, city, phone: phone.trim() },
           },
         });
         if (error) throw error;
@@ -101,6 +102,7 @@ function AuthPage() {
             email: email.trim().toLowerCase(),
             full_name: fullName,
             city,
+            phone: phone.trim(),
           }).then(() => {}).catch(() => {});
         }
 
@@ -205,6 +207,15 @@ function AuthPage() {
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder="Città"
+                className="glass w-full rounded-2xl px-4 py-3 text-base outline-none"
+              />
+              <input
+                type="tel"
+                required
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="Telefono"
+                autoComplete="tel"
                 className="glass w-full rounded-2xl px-4 py-3 text-base outline-none"
               />
             </>
